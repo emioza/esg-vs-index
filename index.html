@@ -314,6 +314,7 @@ main { padding-block: clamp(20px, 4vw, 36px) 48px; outline: none; }
 .handelse-ar .markor { border-radius: 3px; }
 
 .tabellram { overflow-x: auto; }
+.omr-tabell thead th { white-space: normal; vertical-align: bottom; } /* rubrikerna får radbrytas så att kurskolumnen syns */
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .94rem; }
 caption { text-align: left; font-size: .88rem; color: var(--text-3); padding-bottom: .4rem; }
 th, td { padding: .5rem .6rem; border-bottom: 1px solid var(--linje); text-align: right; white-space: nowrap; }
@@ -340,8 +341,6 @@ tfoot th { font-weight: 600; }
 /* Yahoo-siffra som visas när faktabladssiffran saknas: grå och kursiv, ej kontrollerad */
 td.yahoo { color: var(--text-3); font-style: italic; white-space: normal; }
 .yahoo-not { display: block; font-size: .74rem; }
-.kurslista { list-style: none; margin: 0 0 .2rem; padding: 0; display: grid; gap: .1rem; font-variant-numeric: tabular-nums; }
-.kurslista li { display: flex; justify-content: space-between; gap: 1rem; max-width: 16rem; }
 
 .vad-hande { background: var(--yta-2); border-color: transparent; }
 .vad-hande-topp { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
@@ -414,6 +413,25 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
 .ai-svar { white-space: pre-wrap; line-height: 1.6; max-width: 68ch; }
 .ai-svar:empty { display: none; }
 .ai-status { font-size: .88rem; color: var(--text-3); }
+
+/* Chatten */
+.chatt { display: grid; gap: .9rem; }
+.chatt-forslag { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chatt-forslag button { font-size: .88rem; line-height: 1.35; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--linje-stark); background: var(--yta); cursor: pointer; text-align: left; }
+.chatt-forslag button:hover:not(:disabled) { background: var(--yta-2); }
+.chatt-forslag button:disabled { opacity: .55; cursor: default; }
+.chattlogg { list-style: none; margin: 0; padding: .2rem; display: grid; gap: .7rem; max-height: min(62vh, 600px); overflow-y: auto; overscroll-behavior: contain; }
+.chatt-rad { max-width: min(68ch, 92%); padding: .6rem .85rem; border-radius: 12px; border: 1px solid var(--linje); background: var(--yta); }
+.chatt-rad.du { justify-self: end; background: var(--index-ton); border-color: transparent; }
+.chatt-rad.ai { justify-self: start; }
+.chatt-rad.fel { justify-self: start; background: var(--yta-2); }
+.chatt-rad.fel .chatt-text { color: var(--samre); }
+.chatt-vem { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .02em; color: var(--text-3); margin-bottom: .15rem; }
+.chatt-text { white-space: pre-wrap; line-height: 1.6; overflow-wrap: anywhere; }
+.chattform { display: grid; gap: .45rem; }
+.chattform label { font-weight: 600; }
+.chattform textarea { width: 100%; min-height: 3.4rem; resize: vertical; padding: .55rem .65rem; border-radius: 8px; border: 1px solid var(--linje-stark); background: var(--yta); }
+.chattform .hjalptext { margin: 0; }
 .sidfot { border-top: 1px solid var(--linje); background: var(--yta); }
 .sidfot .ram { padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); display: grid; gap: .35rem; font-size: .88rem; color: var(--text-2); }
 .sidfot .datakalla { color: var(--text-3); }
@@ -445,6 +463,7 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       <a href="#jamfor" data-ga="jamfor" data-flik="jamfor">Jämför</a>
       <a href="#grupper" data-ga="grupper" data-flik="grupper">Grupper</a>
       <a href="#idag" data-ga="idag" data-flik="idag">Idag</a>
+      <a href="#chatt" data-ga="chatt" data-flik="chatt" data-chatt-lank hidden>Chatt</a>
       <a href="#kallor" data-ga="kallor" data-flik="kallor">Källor</a>
       <a href="#data" data-ga="data" data-flik="data">Data</a>
     </div>
@@ -476,6 +495,7 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
         <a class="lageskort" href="#jamfor" data-ga="jamfor"><span class="overrad">Läge 2</span><h2>Jämför två fonder</h2><p>Ställ en indexfond mot en ESG-fond. Förvalt: Access Global mot Access Edge Global.</p></a>
         <a class="lageskort huvud" href="#grupper" data-ga="grupper"><span class="overrad">Läge 3 · huvudresultatet</span><h2>Grupper</h2><p>Snittet för indexfonderna mot ESG nivå 1, 2 och 3, år för år.</p></a>
         <a class="lageskort" href="#idag" data-ga="idag"><span class="overrad">Idag</span><h2>Vad har 100 kr blivit?</h2><p>Vad pengarna insatta 2019 är värda idag, för varje fond och grupp.</p></a>
+        <a class="lageskort" href="#chatt" data-ga="chatt" data-chatt-lank hidden><span class="overrad">Fråga AI</span><h2>Chatt</h2><p>Ställ egna frågor om fonderna och resultatet. Claude svarar utifrån våra siffror.</p></a>
         <a class="lageskort" href="#data" data-ga="data"><span class="overrad">Arbetsverktyg</span><h2>Data</h2><p>Skriv in siffror, spara ett utkast och ta fram färdig JSON till datafilen.</p></a>
       </div>
       <section class="panel" aria-labelledby="rubrik-resultat">
@@ -556,6 +576,32 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       <div id="idag-resultat" class="vy"></div>
     </section>
 
+    <!-- ===== CHATT: FRÅGA CLAUDE OM UNDERSÖKNINGEN ===== -->
+    <section id="vy-chatt" class="vy" aria-labelledby="rubrik-chatt" hidden>
+      <div class="vyhuvud">
+        <button type="button" class="knapp tillbaka" data-tillbaka="start">← Tillbaka</button>
+        <div><p class="overrad">Fråga AI</p><h2 id="rubrik-chatt">Chatta med Claude om undersökningen</h2></div>
+      </div>
+      <section class="panel chatt" aria-label="Chatt">
+        <p class="hjalptext">Claude svarar utifrån våra siffror, källor och förklaringar. Svaren skrivs av AI och kan innehålla fel – kontrollera mot graferna. Det här är inte finansiell rådgivning.</p>
+        <p class="infoplatta" id="chatt-av" hidden></p>
+        <div class="chatt-forslag" id="chatt-forslag" aria-label="Förslag på frågor"></div>
+        <ol class="chattlogg" id="chattlogg" aria-label="Samtalet" hidden></ol>
+        <form class="chattform" id="chattform">
+          <label for="chattfalt">Din fråga</label>
+          <textarea id="chattfalt" rows="2" maxlength="1000" placeholder="t.ex. Varför gick ESG nivå 3 sämre än indexfonderna?" aria-describedby="chatt-hjalp"></textarea>
+          <p class="hjalptext" id="chatt-hjalp">Enter skickar, Skift + Enter ger ny rad. Högst 1 000 tecken.</p>
+          <div class="knapprad">
+            <button type="submit" class="knapp primar" id="chatt-skicka">Skicka</button>
+            <button type="button" class="knapp" id="chatt-stopp" hidden>Avbryt</button>
+            <button type="button" class="lankknapp" id="chatt-rensa" hidden>Börja om</button>
+          </div>
+          <p class="ai-status" id="chatt-status" aria-live="polite"></p>
+          <p class="visuellt-dold" id="chatt-upplasning" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
     <!-- ===== KÄLLOR ===== -->
     <section id="vy-kallor" class="vy" aria-labelledby="rubrik-kallor" hidden>
       <div class="vyhuvud">
@@ -570,6 +616,7 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
           <li>Siffrorna är <strong>kontrollerade mot en andra källa</strong> på nätet och mot kursdata från <strong>Yahoo Finance</strong> (2023–2024).</li>
           <li><strong>Dagskurserna</strong> som används när man zoomar in på ett år kommer från Yahoo Finance och, där det gick, från fondbolagens egna fondlistor.</li>
           <li>Alla siffror gäller den angivna andelsklassen, efter avgifter och i SEK, utom BNP-fonden som redovisas i EUR.</li>
+          <li><strong>Kursen vid årets slut</strong> (andelsvärdet) är för de flesta fonder hämtad ur samma årsberättelse som avkastningen. För Nordea, BNP och DNB kommer den från fondbolagets kurshistorik. Kursens förändring stämmer med årsavkastningen för alla fonder (högst 0,06 procentenheter skillnad).</li>
         </ol>
         <p class="infoplatta"><strong>Varför skiljer sig siffrorna ibland mellan olika källor?</strong> Fondbolagen räknar årsavkastningen på <em>bokslutskursen</em> den 31 december. Sajter som Morningstar och Avanza, och våra dagskurser, använder i stället <em>årets sista handelsdag</em> (oftast 28–30 december). Därför kan samma fond få upp till cirka 1,5 procentenheter olika årsavkastning beroende på källa, mest för 2019. Vi följer alltid fondbolagens egna siffror.</p>
       </section>
@@ -651,6 +698,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "Morningstar Developed Markets TME Paris Aligned Benchmark Sustainability Select Index (sedan 2024-09-17)",
       "sok": ["avanza global", "avanza", "ava global"],
       "avkastning": {"2019": 34.19, "2020": 1.75, "2021": 34.32, "2022": -5.98, "2023": 19.92, "2024": 30.06},
+      "andelsvarde": {"2018": 85.11, "2019": 114.21, "2020": 116.21, "2021": 156.09, "2022": 146.76, "2023": 175.99, "2024": 228.89},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Avanza Fonder AB, Årsberättelse 2025, Avanza Global – Fondens utveckling), andelsvärde per 31 december.",
       "kalla": "Avanza Fonder AB, Årsberättelse 2025, avsnittet Avanza Global (Fondens utveckling), s. 63, hämtad 2026-11-10",
       "kallaFil": "kallor/avanza-global.pdf",
       "kallaUrl": "https://investors.avanza.se/files/Avanza_fonder/Finansiella_rapporter/helarsberattelse_2025.pdf",
@@ -687,6 +736,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World ex Select Securities Climate Action 75% Custom Index",
       "sok": ["länsförsäkringar global", "lf global", "lf indexnära", "global indexnära", "länsförsäkringar"],
       "avkastning": {"2019": 35, "2020": 2.3, "2021": 34.3, "2022": -7.8, "2023": 22.2, "2024": 32.2},
+      "andelsvarde": {"2018": 188.64, "2019": 254.58, "2020": 260.44, "2021": 349.77, "2022": 322.46, "2023": 393.99, "2024": 520.69},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Länsförsäkringar, Årsberättelse för fonder 2025, Global Index – Historik senaste 10 åren, s. 379), andelsvärde per 31 december.",
       "kalla": "Länsförsäkringar Fondförvaltning AB, Årsberättelse för fonder 2025, Länsförsäkringar Global Index – Historik senaste 10 åren, s. 380, hämtad 2026-11-10",
       "kallaFil": "kallor/lf-global-indexnara.pdf",
       "kallaUrl": "https://lf.fondlista.se/sv/1/details/SE0005188836",
@@ -723,6 +774,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World Net",
       "sok": ["access global", "robur access global", "swedbank access global", "swedbank robur global"],
       "avkastning": {"2019": 34.9, "2020": 1.9, "2021": 33.8, "2022": -7.8, "2023": 20.3, "2024": 30.1},
+      "andelsvarde": {"2018": 129.75, "2019": 175.04, "2020": 178.36, "2021": 238.69, "2022": 220.07, "2023": 264.84, "2024": 344.55},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Swedbank Robur Access Global, Årsberättelse 2025, Basfakta, s. 2), andelsvärde per 31 december, andelsklass A.",
       "kalla": "Swedbank Robur Access Global, Årsberättelse 2025, Basfakta, s. 2, hämtad 2026-11-10",
       "kallaFil": "kallor/robur-access-global.pdf",
       "kallaUrl": "https://internetbank.swedbank.se/ConditionsEarchive/download?bankid=1111&id=WEBDOC-PRODE37492784",
@@ -759,6 +812,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World Index Net",
       "sok": ["dnb global", "dnb indeks", "dnb index", "dnb"],
       "avkastning": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 19.82, "2024": 30.05},
+      "andelsvarde": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 98.55, "2023": 118.08, "2024": 153.56},
+      "andelsvardeKalla": "DNB Asset Managements fondsida (dnbam.com), dagskursen den 31 december. Finns bara från december 2022 i vår kurshistorik.",
       "kalla": "DNB Global Index, halvårsrapport 2026-06 (engelska), s. 3, hämtad 2026-11-10",
       "kallaFil": "kallor/dnb-global-indeks.pdf",
       "kallaUrl": "https://documents.anevis-solutions.com/dnb/SEMIANNUALREPORT-SE-SE-NO0010827280.pdf",
@@ -795,6 +850,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI All Countries World Index, net return",
       "sok": ["storebrand all countries", "global all countries", "all countries", "storebrand acwi"],
       "avkastning": {"2019": 33.3, "2020": 3.46, "2021": 30.46, "2022": -8.05, "2023": 17.77, "2024": 26.15},
+      "andelsvarde": {"2018": 116.2, "2019": 154.94, "2020": 160.29, "2021": 209.12, "2022": 192.29, "2023": 226.46, "2024": 285.68},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Storebrand Global All Countries, Årsberättelse 2025, s. 4), andelsvärde per 31 december, andelsklass A SEK.",
       "kalla": "Storebrand Global All Countries, Årsberättelse 2025, Fondens utveckling, s. 3, hämtad 2026-11-10",
       "kallaFil": "kallor/storebrand-global-all-countries.pdf",
       "kallaUrl": "https://storebrandbe.fondlista.se/documents/FSGBR053TS/FSGBR053TS-%C3%85rsber%C3%A4ttelse.pdf",
@@ -831,6 +888,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "Solactive ISS ESG Screened Paris Aligned Global Markets Index NTR",
       "sok": ["global index criteria", "handelsbanken global index", "hb global index", "hb criteria", "index criteria"],
       "avkastning": {"2019": 35.5, "2020": 4.4, "2021": 28.9, "2022": -8.1, "2023": 18.2, "2024": 27},
+      "andelsvarde": {"2018": 233.86, "2019": 316.91, "2020": 331.02, "2021": 426.75, "2022": 392.37, "2023": 463.71, "2024": 589.07},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Handelsbanken Global Index Criteria, Årsberättelse 2025, Fondfakta – historik, s. 2), andelsvärde per 31 december, andelsklass A1 SEK.",
       "kalla": "Handelsbanken Global Index Criteria, Årsberättelse 2025, Fondfakta – historik, s. 3, hämtad 2026-11-10",
       "kallaFil": "kallor/hb-global-index-criteria.pdf",
       "kallaUrl": "https://handelsbanken.repository.systems/annual_report/static/annual_report_SE0011309707_sv_SE",
@@ -867,6 +926,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World Net",
       "sok": ["access edge global", "access edge", "edge global", "robur edge", "swedbank edge"],
       "avkastning": {"2019": null, "2020": null, "2021": 34.7, "2022": -7.2, "2023": 18.8, "2024": 28.3},
+      "andelsvarde": {"2018": null, "2019": null, "2020": 105.28, "2021": 141.76, "2022": 131.53, "2023": 156.28, "2024": 200.51},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Swedbank Robur Access Edge Global, Årsberättelse 2025, Basfakta, s. 2), andelsvärde per 31 december, andelsklass A. Fonden startade 2020.",
       "kalla": "Swedbank Robur Access Edge Global, Årsberättelse 2025, Basfakta, s. 2, hämtad 2026-11-10",
       "kallaFil": "kallor/robur-access-edge-global.pdf",
       "kallaUrl": "https://internetbank.swedbank.se/ConditionsEarchive/download?bankid=1111&id=WEBDOC-PRODE79093547",
@@ -903,6 +964,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World Index, net return",
       "sok": ["spp global plus", "storebrand global plus", "global plus", "spp plus", "spp"],
       "avkastning": {"2019": 37.7, "2020": 4.85, "2021": 33.17, "2022": -8.5, "2023": 17.98, "2024": 25.71},
+      "andelsvarde": {"2018": 129.13, "2019": 177.81, "2020": 186.44, "2021": 248.29, "2022": 227.19, "2023": 268.03, "2024": 336.94},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Storebrand Global Plus, Årsberättelse 2025, s. 4), andelsvärde per 31 december, andelsklass A SEK.",
       "kalla": "Storebrand Global Plus, Årsberättelse 2025, Nyckeltal, s. 3, hämtad 2026-11-10",
       "kallaFil": "kallor/spp-storebrand-global-plus.pdf",
       "kallaUrl": "https://sppbe.fondlista.se/documents/FS0000CH5G/FS0000CH5G-%C3%85rsber%C3%A4ttelse.pdf",
@@ -939,6 +1002,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI All Countries World Index, net return",
       "sok": ["global solutions", "storebrand solutions"],
       "avkastning": {"2019": 31.2, "2020": 20.76, "2021": 19.39, "2022": -7.85, "2023": 14.98, "2024": 11.88},
+      "andelsvarde": {"2018": 217.73, "2019": 285.66, "2020": 344.96, "2021": 411.84, "2022": 379.51, "2023": 436.35, "2024": 488.21},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Storebrand Global Solutions, Årsberättelse 2025, s. 4), andelsvärde per 31 december, andelsklass A SEK.",
       "kalla": "Storebrand Global Solutions, Årsberättelse 2025, Fondens utveckling, s. 3, hämtad 2026-11-10",
       "kallaFil": "kallor/storebrand-global-solutions.pdf",
       "kallaUrl": "https://storebrandbe.fondlista.se/documents/FS00009R5U/FS00009R5U-%C3%85rsber%C3%A4ttelse.pdf",
@@ -975,6 +1040,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "80 % MSCI World (i SEK) + 20 % OMRX Bond All Index",
       "sok": ["proethos", "pro ethos", "proethos fond"],
       "avkastning": {"2019": 48.22, "2020": 63.95, "2021": -5.66, "2022": -10.57, "2023": -6.82, "2024": -20.82},
+      "andelsvarde": {"2018": 101, "2019": 149.7, "2020": 245.44, "2021": 231.55, "2022": 207.08, "2023": 192.95, "2024": 152.78},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Proethos Fond, Årsberättelse 2025, Ekonomisk översikt, s. 6), andelsvärde per 31 december.",
       "kalla": "Proethos Fond, Årsberättelse 2025 (AIFM Capital AB), Ekonomisk översikt, s. 6, hämtad 2026-11-10",
       "kallaFil": "kallor/proethos.pdf",
       "kallaUrl": "https://aifm.cdn.prismic.io/aifm/r80Mp6vbaYqZlGwt_Arsberattelse-Proethos-2025.pdf",
@@ -1011,6 +1078,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World Index (Net Return)",
       "sok": ["nordea klimat", "klimat och miljö", "klimat miljö", "nordea miljö", "klimatfond", "nordea klimatfond", "global climate"],
       "avkastning": {"2019": 40.8, "2020": 15, "2021": 36.5, "2022": -8.3, "2023": 6.1, "2024": 16.5},
+      "andelsvarde": {"2018": 154.45, "2019": 217.53, "2020": 250.09, "2021": 341.49, "2022": 313.24, "2023": 332.48, "2024": 387.36},
+      "andelsvardeKalla": "Nordea Fonders fondsida (nordeafunds.com), sista dagskursen varje år (31 december, men 29 december 2023).",
       "kalla": "Nordea 1 – Global Climate and Environment Fund BP-SEK, Tidigare resultat (2026-02-19), s. 1, hämtad 2026-11-10",
       "kallaFil": "kallor/nordea-klimat-och-miljo.pdf",
       "kallaUrl": "https://docs.data2report.lu/documents/KID_PP/KID_annex_PP_Nordea_LU0348926527_sv.pdf",
@@ -1047,6 +1116,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "WilderHill New Energy Global Innovation Index (t.o.m. 2020), Solactive ISS ESG Screened Global Markets NTR (2021 – juni 2024), S&P Global Clean Energy (Transition) Index NTR (från juli 2024)",
       "sok": ["hållbar energi", "hallbar energi", "hb energi", "handelsbanken energi"],
       "avkastning": {"2019": 37.4, "2020": 103.8, "2021": 8, "2022": -10, "2023": -14.7, "2024": -12.8},
+      "andelsvarde": {"2018": 142.68, "2019": 196.11, "2020": 399.63, "2021": 431.46, "2022": 388.23, "2023": 330.97, "2024": 288.5},
+      "andelsvardeKalla": "Samma årsberättelse som årsavkastningen (Handelsbanken Hållbar Energi, Årsberättelse 2025, Fondfakta – historik, s. 3), andelsvärde per 31 december, andelsklass A1 SEK.",
       "kalla": "Handelsbanken Hållbar Energi, Årsberättelse 2025, Fondfakta – historik, s. 3, hämtad 2026-11-10",
       "kallaFil": "kallor/hb-hallbar-energi.pdf",
       "kallaUrl": "https://handelsbanken.repository.systems/annual_report/static/annual_report_SE0005965662_sv_SE",
@@ -1083,6 +1154,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI AC World (EUR) NR",
       "sok": ["bnp", "bnp paribas", "energy transition", "clean energy solutions", "bnp clean energy"],
       "avkastning": {"2019": 4.44, "2020": 164.57, "2021": -10.53, "2022": -35.61, "2023": -25.77, "2024": -16.8},
+      "andelsvarde": {"2018": 448.67, "2019": 468.57, "2020": 1239.68, "2021": 1109.15, "2022": 714.19, "2023": 530.07, "2024": 441.1},
+      "andelsvardeKalla": "BNP Paribas Asset Managements kurshistorik (bnpparibas-am.com), sista dagskursen varje år (31 december, men 30 december 2022). Kursen är i EUR.",
       "kalla": "BNP Paribas Asset Management, Fund Factsheet Clean Energy Solutions Classic C (per 30.06.2025), Calendar Performance, s. 1, hämtad 2026-11-10",
       "kallaFil": "kallor/bnp-clean-energy-solutions.pdf",
       "kallaUrl": "https://docfinder.bnpparibas-am.com/api/files/e612e98c-c94c-4e97-977b-fad54f82588c/512",
@@ -1109,6 +1182,8 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "jamforelseindex": "MSCI World Net (används bara i marknadsföring)",
       "sok": ["cb save earth", "save earth", "save earth fund", "cb fond"],
       "avkastning": {"2019": 37.82, "2020": 11.63, "2021": 39.31, "2022": -13.66, "2023": 7.39, "2024": 12.37},
+      "andelsvarde": {"2018": 9.36, "2019": 12.9, "2020": 14.4, "2021": 20.06, "2022": 17.32, "2023": 18.6, "2024": 20.9},
+      "andelsvardeKalla": "Samma dokument som årsavkastningen (CB Asset Managements månadsrapporter för december 2018–2024), andelsvärdet för RC-SEK vid årets slut.",
       "kalla": "CB Asset Management, månadsrapporter för CB Save Earth Fund december 2018–2024, s. 1: andelsvärdet (NAV) för RC-SEK vid årets slut (9,36 / 12,90 / 14,40 / 20,06 / 17,32 / 18,60 / 20,90 kr). Årsavkastningen är uträknad ur andelsvärdena. Hämtad 2026-11-10",
       "kallaFil": "kallor/cb-save-earth-fund.pdf",
       "kallaUrl": "https://cbfonder.se/en/document/",
@@ -1200,7 +1275,7 @@ const STIL = {
 };
 
 // Fältens ordning i datafilen (samma som i README).
-const FALTORDNING = ['nr', 'id', 'namn', 'typ', 'niva', 'ansvarig', 'isin', 'andelsklass', 'startdatum', 'forvaltningsavgift', 'totalAvgift', 'sfdr', 'valuta', 'avkastningValuta', 'jamforelseindex', 'sok', 'avkastning', 'kalla', 'kallaFil', 'kallaUrl', 'kontroll', 'forklaring', 'anmarkning'];
+const FALTORDNING = ['nr', 'id', 'namn', 'typ', 'niva', 'ansvarig', 'isin', 'andelsklass', 'startdatum', 'forvaltningsavgift', 'totalAvgift', 'sfdr', 'valuta', 'avkastningValuta', 'jamforelseindex', 'sok', 'avkastning', 'andelsvarde', 'andelsvardeKalla', 'kalla', 'kallaFil', 'kallaUrl', 'kontroll', 'forklaring', 'anmarkning'];
 
 // Allt som ändras medan sidan används samlas här.
 const tillstand = {
@@ -1390,7 +1465,13 @@ function normaliseraFond(f) {
       ut.avkastning[ar] = null;
     }
   }
-  for (const k of ['kalla', 'forklaring', 'anmarkning']) ut[k] = ut[k] === null ? '' : String(ut[k]);
+  // Andelsvärdet (kursen) vid varje årsskifte, från 31 december året före första året.
+  ut.andelsvarde = {};
+  for (const ar of [AR[0] - 1, ...AR]) {
+    const v = lasTal(f.andelsvarde ? f.andelsvarde[ar] : null);
+    ut.andelsvarde[ar] = Number.isFinite(v) && v > 0 ? v : null;
+  }
+  for (const k of ['kalla', 'forklaring', 'anmarkning', 'andelsvardeKalla']) ut[k] = ut[k] === null ? '' : String(ut[k]);
   for (const k of ['nr', 'niva', 'forvaltningsavgift', 'totalAvgift', 'sfdr']) {
     if (ut[k] !== null) { const v = lasTal(ut[k]); ut[k] = Number.isFinite(v) ? v : null; }
   }
@@ -2247,7 +2328,6 @@ function renderFondDetalj(nr) {
   const valutaVarning = utlandsk(f)
     ? `<p class="anmarkning"><strong>Siffrorna för den här fonden är i ${esc(valutaOrd(f))} (${esc(avkValuta(f))}), inte i kronor.</strong> De går därför inte att jämföra helt med fonderna i SEK.</p>`
     : (f.valuta && f.valuta !== 'SEK' ? `<p class="anmarkning">Fondens valuta är ${esc(f.valuta)}. Avkastningen ska anges i SEK – kontrollera att siffrorna är omräknade.</p>` : '');
-  const kurser = kursHtml(f);
 
   el.innerHTML = `
     <div class="vyhuvud">
@@ -2287,7 +2367,6 @@ function renderFondDetalj(nr) {
           <div><dt>Total avgift per år</dt><dd>${f.totalAvgift !== null ? tal(f.totalAvgift, 2) + ' %' : ejIfyllt}</dd></div>
           <div><dt>SFDR</dt><dd>${f.sfdr ? `Artikel ${esc(f.sfdr)}${f.sfdr === 9 ? ' (”mörkgrön”)' : f.sfdr === 8 ? ' (”ljusgrön”)' : ''}` : ejIfyllt}</dd></div>
           <div><dt>Valuta</dt><dd>${f.valuta ? esc(f.valuta) : ejIfyllt}<br><span class="hjalptext">Avkastningen är angiven i ${esc(avkValuta(f))}.</span></dd></div>
-          ${kurser ? `<div><dt>Kurs vid årsskiftet</dt><dd>${kurser}</dd></div>` : ''}
           <div><dt>Jämförelseindex</dt><dd>${f.jamforelseindex ? esc(f.jamforelseindex) : ejIfyllt}</dd></div>
           <div><dt>Ansvarig</dt><dd>${f.ansvarig ? esc(f.ansvarig) : ejIfyllt}</dd></div>
           <div><dt>Källa</dt><dd>${f.kalla ? esc(f.kalla) : ejIfyllt}<br><span class="hjalptext">${pdfHtml(f)}${originalHtml(f) ? ' · ' + originalHtml(f) : ''}</span>${f.kontroll ? `<br><span class="hjalptext">Kontroll: ${esc(f.kontroll)}</span>` : ''}</dd></div>
@@ -2313,19 +2392,38 @@ function fondTabellHtml(f, k, lista) {
   const rader = lista.map(ar => `<tr data-ar-rad="${ar}" class="${ar === tillstand.valtAr ? 'vald' : ''}">
       <th scope="row"><button type="button" class="arknapp" data-valj-ar="${ar}" ${ar === tillstand.valtAr ? 'aria-current="true"' : ''}>${ar}</button></th>
       ${avkCell(f, ar)}
-      <td>${k.varden[ar] !== undefined ? belopp(k.varden[ar], enhet) : '<span class="saknas">–</span>'}</td></tr>`).join('');
+      <td>${k.varden[ar] !== undefined ? belopp(k.varden[ar], enhet) : '<span class="saknas">–</span>'}</td>
+      <td>${kursText(f, ar)}</td></tr>`).join('');
   const kanRaknas = k.slutvarde !== null && k.antalAr > 0;
   const period = kanRaknas ? arspann(k.forstaAr, k.sistaAr) : '';
   return `<table>
-    <caption>Årsavkastning i ${esc(avkValuta(f))} efter avgifter, och vad 100 ${esc(enhet)} hade blivit.</caption>
-    <thead><tr><th scope="col">År</th><th scope="col">Avkastning${utlandsk(f) ? ` (${esc(avkValuta(f))})` : ''}</th><th scope="col">Värde vid årets slut</th></tr></thead>
+    <caption>Årsavkastning i ${esc(avkValuta(f))} efter avgifter, vad 100 ${esc(enhet)} hade blivit och fondens kurs (andelsvärde) vid årets slut.</caption>
+    <thead><tr><th scope="col">År</th><th scope="col">Avkastning${utlandsk(f) ? ` (${esc(avkValuta(f))})` : ''}</th><th scope="col">100 ${esc(enhet)} har blivit</th><th scope="col">Kurs vid årets slut</th></tr></thead>
     <tbody>${rader}</tbody>
     <tfoot>
-      <tr><th scope="row">Totalt ${esc(period)}</th><td class="${klassFor(k.total)}">${kanRaknas ? procent(k.total) : '<span class="saknas">kan ej beräknas</span>'}</td><td>${kanRaknas ? belopp(k.slutvarde, enhet) : ''}</td></tr>
-      <tr><th scope="row">Snitt per år (CAGR)</th><td class="${klassFor(k.cagr)}">${kanRaknas ? procent(k.cagr) : '<span class="saknas">kan ej beräknas</span>'}</td><td></td></tr>
+      <tr><th scope="row">Totalt ${esc(period)}</th><td class="${klassFor(k.total)}">${kanRaknas ? procent(k.total) : '<span class="saknas">kan ej beräknas</span>'}</td><td>${kanRaknas ? belopp(k.slutvarde, enhet) : ''}</td><td></td></tr>
+      <tr><th scope="row">Snitt per år (CAGR)</th><td class="${klassFor(k.cagr)}">${kanRaknas ? procent(k.cagr) : '<span class="saknas">kan ej beräknas</span>'}</td><td></td><td></td></tr>
     </tfoot></table>
     ${periodNot(k, lista) ? `<p class="fotnot">Obs: ${esc(periodNot(k, lista))}.</p>` : ''}
+    ${kursNotHtml(f, lista)}
     ${yahooKontrollHtml(f, lista)}`;
+}
+// Fondens kurs (andelsvärde) vid årets slut, ur fältet "andelsvarde".
+function andelsvarde(f, ar) {
+  const v = f && f.andelsvarde ? f.andelsvarde[ar] : null;
+  return arTal(v) ? v : null;
+}
+// Kurser visas med två decimaler, som i fondbolagens dokument.
+function kursBelopp(f, v) { return `${tal(v, 2)} ${enhetFor(f)}`; }
+function kursText(f, ar) {
+  const v = andelsvarde(f, ar);
+  return v === null ? '<span class="saknas">–</span>' : esc(kursBelopp(f, v)).replace(/ /g, '&nbsp;');
+}
+// Förklaring under tabellen: vad kursen är, kursen vid start och var den kommer ifrån.
+function kursNotHtml(f, lista) {
+  if (![lista[0] - 1, ...lista].some(ar => andelsvarde(f, ar) !== null)) return '';
+  const start = andelsvarde(f, lista[0] - 1);
+  return `<p class="fotnot">Kursen är vad en andel i fonden var värd. ${start !== null ? `Vid periodens start (31 december ${lista[0] - 1}) var den ${esc(kursBelopp(f, start))}. ` : ''}Kursens förändring under ett år är årsavkastningen – vi har kontrollerat att de stämmer (högst 0,06 procentenheter skillnad).${f.andelsvardeKalla ? ` Källa: ${esc(f.andelsvardeKalla)}` : ''}</p>`;
 }
 // Raden "Kontroll mot Yahoo Finance" under tabellen (visas bara om det finns Yahoo-siffror).
 function yahooKontrollHtml(f, lista) {
@@ -2337,15 +2435,6 @@ function yahooKontrollHtml(f, lista) {
   const max = Math.max(...diffar);
   const forMycket = avrunda(max, 1) > 0.5 ? ' – mer än 0,5, undersök varför (andelsklass, utdelning eller valuta)' : '';
   return `<p class="fotnot">Kontroll mot Yahoo Finance: avviker max ${tal(max, 1)} procentenheter${forMycket}.${valutaNot}</p>`;
-}
-// Kursen vid varje årsskifte, från Yahoo Finance (fältet "kursArsslut").
-function kursHtml(f) {
-  const k = f.kursArsslut;
-  if (!k || typeof k !== 'object') return '';
-  const rader = Object.keys(k).filter(ar => arTal(lasTal(k[ar]))).sort()
-    .map(ar => `<li><span>${esc(ar)}</span><span>${tal(lasTal(k[ar]), 2)} ${esc(f.kursValuta || '')}</span></li>`);
-  if (!rader.length) return '';
-  return `<ul class="kurslista">${rader.join('')}</ul><span class="hjalptext">Sista handelsdagen varje år, från Yahoo Finance${f.yahooHamtad ? ' (hämtad ' + esc(datumText(f.yahooHamtad)) + ')' : ''}.</span>`;
 }
 // Länk till faktabladet (PDF) i mappen kallor/. Länken visas när fältet "kalla" är ifyllt,
 // eftersom vi fyller i källan samtidigt som vi lägger PDF:en i kallor/ (se kallor/README.md).
@@ -3086,6 +3175,156 @@ Förklara kort varför ESG-fonden gick bättre eller sämre än indexfonden och 
 }
 
 /* ==========================================================
+   9b. CHATT
+   Frågorna skickas till vår egen chattserver (chatt/worker.js på
+   Cloudflare). Servern har API-nyckeln, lägger till fonddatan och
+   frågar Claude. Hemsidan har ingen nyckel och pratar aldrig direkt
+   med Anthropic. Är CHATT_URL tom visas inte chatten alls.
+   ========================================================== */
+const CHATT_URL = ''; // adressen till chattservern, t.ex. 'https://esg-chatt.NAMN.workers.dev'
+const CHATT_MAX_TECKEN = 1000;
+const CHATT_MAX_MEDDELANDEN = 12; // så mycket av samtalet skickas med
+const CHATT_FORSLAG = [
+  'Vilken ESG-nivå gick bäst 2019–2024?',
+  'Varför gick ESG nivå 3 så mycket sämre än indexfonderna?',
+  'Vad hände med fonderna 2020 och 2022?',
+  'Vad har 100 kr i indexfonderna blivit idag?',
+  'Vad skiljer Access Global från Access Edge Global?',
+  'Vad betyder CAGR och procentenheter?',
+];
+const chatt = { logg: [], kontroll: null, omgang: 0 }; // logg: [{roll: 'user' | 'assistant' | 'fel', text}]
+
+// Chatten fungerar bara på en riktig webbadress (inte som fil) och inte inne i claude.ai.
+function chattPa() { return !!CHATT_URL && /^https?:$/.test(location.protocol) && !window.claude; }
+function visaChattLankar() { document.querySelectorAll('[data-chatt-lank]').forEach(a => { a.hidden = !chattPa(); }); }
+
+function renderChatt() {
+  const pa = chattPa(), av = document.getElementById('chatt-av');
+  av.hidden = pa;
+  if (!pa) {
+    av.textContent = !CHATT_URL ? 'Chatten är inte påslagen än. Den behöver en liten server som håller API-nyckeln (se chatt/README.md).'
+      : window.claude ? 'Chatten fungerar inte inne på claude.ai. Använd knapparna ”Förklara med AI” här, eller öppna hemsidan på GitHub Pages.'
+      : 'Chatten fungerar bara när sidan är öppnad via en webbadress, t.ex. GitHub Pages – inte när filen öppnas direkt på datorn.';
+  }
+  const forslag = document.getElementById('chatt-forslag');
+  if (!forslag.children.length) forslag.innerHTML = CHATT_FORSLAG.map(f => `<button type="button" data-chatt-forslag>${esc(f)}</button>`).join('');
+  document.getElementById('chattform').hidden = !pa;
+  ritaChattlogg();
+  uppdateraChattKnappar();
+}
+function uppdateraChattKnappar() {
+  const upptagen = !!chatt.kontroll;
+  document.getElementById('chatt-skicka').disabled = upptagen;
+  document.getElementById('chatt-stopp').hidden = !upptagen;
+  document.getElementById('chatt-rensa').hidden = upptagen || !chatt.logg.length;
+  document.getElementById('chatt-forslag').hidden = !chattPa() || chatt.logg.length > 0;
+  document.querySelectorAll('[data-chatt-forslag]').forEach(b => { b.disabled = upptagen; });
+}
+// Claude ska skriva vanlig text, men tar bort ev. markdown-tecken för säkerhets skull.
+function chattText(t) { return String(t).replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s+/gm, ''); }
+function visningstext(m) { return m.roll === 'assistant' ? (chattText(m.text) || '…') : m.text; }
+function ritaChattlogg() {
+  const ol = document.getElementById('chattlogg');
+  ol.hidden = !chatt.logg.length;
+  ol.replaceChildren(...chatt.logg.map(m => {
+    const li = document.createElement('li');
+    li.className = 'chatt-rad ' + (m.roll === 'user' ? 'du' : m.roll === 'fel' ? 'fel' : 'ai');
+    li.innerHTML = `<span class="chatt-vem">${m.roll === 'user' ? 'Du' : m.roll === 'fel' ? 'Meddelande' : 'Claude'}</span><div class="chatt-text"></div>`;
+    li.querySelector('.chatt-text').textContent = visningstext(m);
+    m.el = li;
+    return li;
+  }));
+  ol.scrollTop = ol.scrollHeight;
+}
+function uppdateraChattRad(m) {
+  if (!m.el) return;
+  const ol = document.getElementById('chattlogg');
+  const langstNer = ol.scrollHeight - ol.scrollTop - ol.clientHeight < 80; // följ bara med om man inte har skrollat upp
+  m.el.querySelector('.chatt-text').textContent = visningstext(m);
+  if (langstNer) ol.scrollTop = ol.scrollHeight;
+}
+
+async function skickaChatt(text) {
+  text = String(text || '').trim();
+  const status = document.getElementById('chatt-status'), falt = document.getElementById('chattfalt');
+  if (!chattPa() || chatt.kontroll || !text) return;
+  if (text.length > CHATT_MAX_TECKEN) { status.textContent = `Frågan är för lång (högst ${CHATT_MAX_TECKEN} tecken).`; return; }
+
+  const historik = chatt.logg.filter(m => (m.roll === 'user' || m.roll === 'assistant') && m.text && !m.utesluten)
+    .concat([{ roll: 'user', text }]).slice(-CHATT_MAX_MEDDELANDEN).map(m => ({ roll: m.roll, text: m.text }));
+  const fraga = { roll: 'user', text }, svar = { roll: 'assistant', text: '' };
+  chatt.logg.push(fraga, svar);
+  falt.value = '';
+  const kontroll = new AbortController(), omgang = chatt.omgang;
+  chatt.kontroll = kontroll;
+  ritaChattlogg();
+  uppdateraChattKnappar();
+  status.textContent = 'Skickar …';
+  document.getElementById('chatt-upplasning').textContent = '';
+
+  let fel = null, klart = false, avkortat = false;
+  try {
+    const res = await fetch(CHATT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ meddelanden: historik }), signal: kontroll.signal,
+    });
+    if (!res.ok || !res.body) {
+      let t = null;
+      try { t = (await res.json()).fel; } catch (e) { /* inget JSON-svar */ }
+      throw new Error(t || `Chattservern svarade med fel ${res.status}.`);
+    }
+    // Svaret kommer som en rad JSON per bit: {"status":"tanker"}, {"text":"..."}, {"klart":true} eller {"fel":"..."}.
+    const lasare = res.body.getReader(), avkodare = new TextDecoder();
+    let buffert = '';
+    const hantera = rad => {
+      if (!rad.trim()) return;
+      let h;
+      try { h = JSON.parse(rad); } catch (e) { return; }
+      if (h.status === 'tanker' && !svar.text) status.textContent = 'Claude tänker …';
+      if (typeof h.text === 'string') { svar.text += h.text; status.textContent = 'Claude skriver …'; uppdateraChattRad(svar); }
+      if (h.fel) fel = String(h.fel);
+      if (h.klart) { klart = true; avkortat = !!h.avkortat; }
+    };
+    for (;;) {
+      const { value, done } = await lasare.read();
+      if (done) break;
+      buffert += avkodare.decode(value, { stream: true });
+      let i;
+      while ((i = buffert.indexOf('\n')) >= 0) { hantera(buffert.slice(0, i)); buffert = buffert.slice(i + 1); }
+    }
+    hantera(buffert + avkodare.decode());
+    if (!fel && !klart) fel = 'Svaret avbröts innan det var klart. Försök igen.';
+  } catch (e) {
+    if (!kontroll.signal.aborted) fel = e instanceof TypeError ? 'Kunde inte nå chattservern. Kontrollera internetanslutningen och försök igen.' : e.message;
+  }
+
+  if (chatt.kontroll === kontroll) chatt.kontroll = null;
+  if (omgang !== chatt.omgang) return; // samtalet har rensats under tiden
+  const avbruten = kontroll.signal.aborted;
+  if (!svar.text) {
+    // Inget svar alls: ta bort den tomma raden och skicka inte med frågan igen. Lägg tillbaka den i rutan.
+    chatt.logg.splice(chatt.logg.indexOf(svar), 1);
+    fraga.utesluten = true;
+    if (!falt.value) falt.value = text;
+  }
+  if (fel) chatt.logg.push({ roll: 'fel', text: fel });
+  status.textContent = avbruten ? 'Avbrutet.' : fel ? '' : avkortat ? 'Svaret blev avkortat. Be gärna om ett kortare svar.' : 'Klart.';
+  if (klart && !fel && svar.text) document.getElementById('chatt-upplasning').textContent = 'Claude svarar: ' + chattText(svar.text);
+  ritaChattlogg();
+  uppdateraChattKnappar();
+}
+function rensaChatt() {
+  if (chatt.kontroll) chatt.kontroll.abort();
+  chatt.kontroll = null;
+  chatt.omgang++;
+  chatt.logg = [];
+  document.getElementById('chatt-status').textContent = '';
+  document.getElementById('chatt-upplasning').textContent = '';
+  renderChatt();
+  document.getElementById('chattfalt').focus();
+}
+
+/* ==========================================================
    10. NAVIGERING MELLAN LÄGEN
    Adressen (#fond-12, #jamfor-3-7, #grupper, #data) styr vad som
    visas, så att bakåtknappen och "Tillbaka" fungerar.
@@ -3101,6 +3340,7 @@ function lasRoute(hash) {
   if (h === 'data') return { vy: 'data' };
   if (h === 'kallor') return { vy: 'kallor' };
   if (h === 'idag') return { vy: 'idag' };
+  if (h === 'chatt') return { vy: 'chatt' };
   return { vy: 'start' };
 }
 function gaTill(hash) {
@@ -3133,7 +3373,7 @@ function visa(hash, { forsta = false, tyst = false } = {}) {
   tillstand.vadHandeKontext = null;
   tillstand.zoomKontext = null;
   tillstand.aiPrompt = null;
-  for (const vy of ['start', 'fond', 'jamfor', 'grupper', 'idag', 'kallor', 'data']) document.getElementById('vy-' + vy).hidden = vy !== r.vy;
+  for (const vy of ['start', 'fond', 'jamfor', 'grupper', 'idag', 'chatt', 'kallor', 'data']) document.getElementById('vy-' + vy).hidden = vy !== r.vy;
   document.querySelectorAll('[data-flik]').forEach(a => {
     if (a.dataset.flik === r.vy) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
@@ -3149,6 +3389,7 @@ function visa(hash, { forsta = false, tyst = false } = {}) {
   else if (r.vy === 'grupper') { renderGruppUrval(); renderGrupper(); }
   else if (r.vy === 'kallor') renderKallor();
   else if (r.vy === 'idag') renderIdag();
+  else if (r.vy === 'chatt') renderChatt();
   else if (r.vy === 'data') renderData();
 
   uppdateraPeriodtext();
@@ -3249,6 +3490,19 @@ function kopplaHandelser() {
   document.getElementById('idag-belopp').addEventListener('input', renderIdagResultat);
   document.getElementById('idag-start').addEventListener('change', renderIdagResultat);
 
+  // Chatten: Enter skickar, Skift + Enter ger ny rad.
+  const chattfalt = document.getElementById('chattfalt');
+  document.getElementById('chattform').addEventListener('submit', e => { e.preventDefault(); skickaChatt(chattfalt.value); });
+  chattfalt.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); skickaChatt(chattfalt.value); }
+  });
+  document.getElementById('chatt-stopp').addEventListener('click', () => { if (chatt.kontroll) chatt.kontroll.abort(); });
+  document.getElementById('chatt-rensa').addEventListener('click', rensaChatt);
+  document.getElementById('chatt-forslag').addEventListener('click', e => {
+    const b = e.target.closest('[data-chatt-forslag]');
+    if (b) skickaChatt(b.textContent);
+  });
+
   document.getElementById('grupp-urval').addEventListener('change', e => {
     const nr = +e.target.dataset.urval;
     if (!nr) return;
@@ -3327,6 +3581,7 @@ async function starta() {
   await laddaData();
   uppdateraBanderoller();
   try { if (!history.state) history.replaceState({ steg: 0 }, ''); } catch (e) { /* ignoreras */ }
+  visaChattLankar();
   visa(location.hash.slice(1), { forsta: true });
   startaAI();
   // När typsnitten har laddats ritas graferna om med rätt typsnitt.
