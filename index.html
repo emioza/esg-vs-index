@@ -266,6 +266,17 @@ main { padding-block: clamp(20px, 4vw, 36px) 48px; outline: none; }
 @media (max-width: 860px) {
   .fondlayout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "graf" "vad" "zoom" "tabell" "ai" "fakta"; }
 }
+/* Idag: vad har pengarna blivit? */
+.idagval { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: flex-end; }
+.idagval .falt { flex: 0 1 200px; }
+.idagval .hjalptext { flex: 1 1 300px; }
+.statrad { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.stat { border: 1px solid var(--linje); border-radius: var(--radie); padding: 14px 16px; display: grid; gap: .2rem; }
+.stat.index { background: var(--index-ton); border-color: transparent; }
+.stat.esg { background: var(--esg-ton); border-color: transparent; }
+.stat-namn { font-weight: 600; font-size: .9rem; color: var(--text-2); }
+.stat-varde { font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--text); }
+.stat-detalj { font-size: .88rem; color: var(--text-2); }
 /* Zooma in på ett år */
 .archips { display: flex; flex-wrap: wrap; gap: .35rem; }
 .archips button { font: inherit; font-size: .88rem; font-weight: 600; padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--linje-stark); background: var(--yta); color: var(--text-2); cursor: pointer; font-variant-numeric: tabular-nums; }
@@ -433,6 +444,7 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       <a href="#fond" data-ga="fond" data-flik="fond">Sök en fond</a>
       <a href="#jamfor" data-ga="jamfor" data-flik="jamfor">Jämför</a>
       <a href="#grupper" data-ga="grupper" data-flik="grupper">Grupper</a>
+      <a href="#idag" data-ga="idag" data-flik="idag">Idag</a>
       <a href="#kallor" data-ga="kallor" data-flik="kallor">Källor</a>
       <a href="#data" data-ga="data" data-flik="data">Data</a>
     </div>
@@ -463,6 +475,7 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
         <a class="lageskort" href="#fond" data-ga="fond"><span class="overrad">Läge 1</span><h2>Sök en fond</h2><p>Se hur 100 kr har vuxit i en fond, år för år, med fakta och källa.</p></a>
         <a class="lageskort" href="#jamfor" data-ga="jamfor"><span class="overrad">Läge 2</span><h2>Jämför två fonder</h2><p>Ställ en indexfond mot en ESG-fond. Förvalt: Access Global mot Access Edge Global.</p></a>
         <a class="lageskort huvud" href="#grupper" data-ga="grupper"><span class="overrad">Läge 3 · huvudresultatet</span><h2>Grupper</h2><p>Snittet för indexfonderna mot ESG nivå 1, 2 och 3, år för år.</p></a>
+        <a class="lageskort" href="#idag" data-ga="idag"><span class="overrad">Idag</span><h2>Vad har 100 kr blivit?</h2><p>Vad pengarna insatta 2019 är värda idag, för varje fond och grupp.</p></a>
         <a class="lageskort" href="#data" data-ga="data"><span class="overrad">Arbetsverktyg</span><h2>Data</h2><p>Skriv in siffror, spara ett utkast och ta fram färdig JSON till datafilen.</p></a>
       </div>
       <section class="panel" aria-labelledby="rubrik-resultat">
@@ -529,6 +542,20 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       <div id="grupp-resultat" class="vy"></div>
     </section>
 
+    <!-- ===== IDAG: VAD HAR 100 KR BLIVIT? ===== -->
+    <section id="vy-idag" class="vy" aria-labelledby="rubrik-idag" hidden>
+      <div class="vyhuvud">
+        <button type="button" class="knapp tillbaka" data-tillbaka="start">← Tillbaka</button>
+        <div><p class="overrad">Idag</p><h2 id="rubrik-idag">Vad har pengarna blivit idag?</h2></div>
+      </div>
+      <form class="panel idagval" id="idagval">
+        <div class="falt"><label for="idag-belopp">Belopp (kr)</label><input type="number" id="idag-belopp" min="1" step="1" value="100" inputmode="numeric"></div>
+        <div class="falt"><label for="idag-start">Insatt 1 januari</label><select id="idag-start"></select></div>
+        <p class="hjalptext" id="idag-info"></p>
+      </form>
+      <div id="idag-resultat" class="vy"></div>
+    </section>
+
     <!-- ===== KÄLLOR ===== -->
     <section id="vy-kallor" class="vy" aria-labelledby="rubrik-kallor" hidden>
       <div class="vyhuvud">
@@ -544,6 +571,7 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
           <li><strong>Dagskurserna</strong> som används när man zoomar in på ett år kommer från Yahoo Finance och, där det gick, från fondbolagens egna fondlistor.</li>
           <li>Alla siffror gäller den angivna andelsklassen, efter avgifter och i SEK, utom BNP-fonden som redovisas i EUR.</li>
         </ol>
+        <p class="infoplatta"><strong>Varför skiljer sig siffrorna ibland mellan olika källor?</strong> Fondbolagen räknar årsavkastningen på <em>bokslutskursen</em> den 31 december. Sajter som Morningstar och Avanza, och våra dagskurser, använder i stället <em>årets sista handelsdag</em> (oftast 28–30 december). Därför kan samma fond få upp till cirka 1,5 procentenheter olika årsavkastning beroende på källa, mest för 2019. Vi följer alltid fondbolagens egna siffror.</p>
       </section>
       <section class="panel" aria-labelledby="rubrik-kalltabell">
         <h3 id="rubrik-kalltabell">Källa för varje fond</h3>
@@ -631,7 +659,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 146.76, "2023": 175.99, "2024": 229.68},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 19.9, "2024": 30.5},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med fondbolagets siffror. Morningstar och Avanza skiljer upp till 0,9 p.e. eftersom de räknar på sista handelsdagen i stället för bokslutskursen 31/12 (ingen skillnad 2022–2023, då 31/12 föll på en helg).",
+      "idag": {
+        "ar2025": -0.99,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Avanza Fonder AB)",
+        "hittills2026": 11.82,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 2,
@@ -659,7 +695,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 322.46, "2023": 393.99, "2024": 522.45},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 22.2, "2024": 32.6},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Avanzas kurser skiljer upp till 1,8 p.e. (2019) med samma årsskiftesmönster som övriga fonder: sista handelsdagen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 0.2,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Länsförsäkringar Fondförvaltning AB)",
+        "hittills2026": 9.89,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 3,
@@ -687,7 +731,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 219.1, "2023": 264.26, "2024": 343.79},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 20.6, "2024": 30.1},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer exakt med Swedbank Roburs årsberättelse och månadsrapport. Morningstar och Avanza skiljer upp till 1,8 p.e. (2019) eftersom de räknar på sista handelsdagen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 1.3,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Swedbank Robur Access Global)",
+        "hittills2026": 11.83,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 4,
@@ -715,7 +767,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 98.55, "2023": 116.92, "2024": 153.94},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 18.6, "2024": 31.7},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "2023 stämmer exakt med Avanzas kurser. 2024 skiljer 0,3 p.e. eftersom Avanza saknar kursen 31/12.",
+      "idag": {
+        "ar2025": 0.41,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (DNB Global Index)",
+        "hittills2026": 12.44,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 5,
@@ -743,7 +803,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 192.29, "2023": 226.46, "2024": 286.36},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 17.8, "2024": 26.5},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med Storebrands årsberättelse 2019 (kurs 116,20 → 154,94 = +33,3 %). Morningstar och Avanza skiljer upp till 0,9 p.e. eftersom de räknar på sista handelsdagen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 2.69,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Storebrand Global All Countries)",
+        "hittills2026": 12.41,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 6,
@@ -772,7 +840,14 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 18.5, "2024": 27},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Handelsbankens halvårsredogörelse 2023. Morningstar och Avanza skiljer upp till 1,4 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Handelsbankens halvårsredogörelse 2023. Morningstar och Avanza skiljer upp till 1,4 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 2.1,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Handelsbanken Global Index Criteria)",
+        "hittills2026": 15.22,
+        "fran": "2025-12-30",
+        "till": "2026-11-23"
+      }
     },
     {
       "nr": 7,
@@ -801,7 +876,14 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 19.1, "2024": 28.2},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Swedbank Roburs årsberättelse. Morningstar och Avanza skiljer upp till 0,7 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Swedbank Roburs årsberättelse. Morningstar och Avanza skiljer upp till 0,7 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 0.3,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Swedbank Robur Access Edge Global)",
+        "hittills2026": 11.26,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 8,
@@ -830,7 +912,14 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 18, "2024": 26},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Storebrands årsberättelse. Avanzas kurser skiljer upp till 1,0 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Storebrands årsberättelse. Avanzas kurser skiljer upp till 1,0 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": -0.49,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Storebrand Global Plus)",
+        "hittills2026": 11.65,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 9,
@@ -859,7 +948,14 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 15, "2024": 12.2},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Storebrands årsberättelse. Morningstar och Avanza skiljer upp till 1,5 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Storebrands årsberättelse. Morningstar och Avanza skiljer upp till 1,5 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 2.21,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Storebrand Global Solutions)",
+        "hittills2026": 15.31,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 10,
@@ -888,7 +984,14 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": -6.8, "2024": -20.8},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Morningstar och Avanza (högst 0,1 p.e. skillnad)."
+      "kontroll": "Stämmer med Morningstar och Avanza (högst 0,1 p.e. skillnad).",
+      "idag": {
+        "ar2025": 16.13,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Proethos Fond)",
+        "hittills2026": -10.21,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 11,
@@ -916,7 +1019,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 313.24, "2023": 332.48, "2024": 384.18},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 6.1, "2024": 15.6},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med Handelsbankens fondlista (Morningstar-data): +40,84 / +14,97 / +36,55 / −8,27 / +6,14 / +16,51.",
+      "idag": {
+        "ar2025": -4.6,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Nordea 1 – Global Climate and Environment Fund BP-SEK)",
+        "hittills2026": 18.02,
+        "fran": "2025-12-30",
+        "till": "2026-11-23"
+      }
     },
     {
       "nr": 12,
@@ -944,7 +1055,15 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 387.19, "2023": 332.64, "2024": 287.63},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": -14.1, "2024": -13.5},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med Handelsbankens fondlista (högst 0,05 p.e. skillnad).",
+      "idag": {
+        "ar2025": 20.3,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Handelsbanken Hållbar Energi)",
+        "hittills2026": -8.36,
+        "fran": "2025-12-30",
+        "till": "2026-11-23"
+      }
     },
     {
       "nr": 13,
@@ -968,7 +1087,9 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "kallaFil": "kallor/bnp-clean-energy-solutions.pdf",
       "kallaUrl": "https://docfinder.bnpparibas-am.com/api/files/e612e98c-c94c-4e97-977b-fad54f82588c/512",
       "forklaring": "Investerar i bolag som bidrar till energiomställningen. Fonden steg hela 164,6 % 2020 men föll kraftigt varje år 2021–2024. Siffrorna är i euro, och 2019 gäller fondens gamla placeringsinriktning.",
-      "anmarkning": "Hette tidigare BNP Paribas Energy Transition, heter numera BNP Clean Energy Solutions. Bytte placeringsinriktning 2019, så siffran för 2019 gäller den gamla inriktningen. Siffrorna är i EUR."
+      "anmarkning": "Hette tidigare BNP Paribas Energy Transition, heter numera BNP Clean Energy Solutions. Bytte placeringsinriktning 2019, så siffran för 2019 gäller den gamla inriktningen. Siffrorna är i EUR.",
+      "kontroll": "Stämmer exakt med quefondos.com (andelsklassen Classic Cap i EUR).",
+      "idag": {"ar2025": null, "ar2025Kalla": "Saknas – vi har inget dokument med helåret 2025 för BNP-fonden"}
     },
     {
       "nr": 14,
@@ -987,16 +1108,24 @@ fieldset.faltgrupp legend { font-weight: 700; padding: 0; margin-bottom: .4rem; 
       "avkastningValuta": "SEK",
       "jamforelseindex": "MSCI World Net (används bara i marknadsföring)",
       "sok": ["cb save earth", "save earth", "save earth fund", "cb fond"],
-      "avkastning": {"2019": 37.34, "2020": 11.63, "2021": 39.46, "2022": -13.39, "2023": 7.1, "2024": 12.43},
-      "kalla": "CB Asset Management, CB Save Earth Fund månadsrapport 31 dec 2024, s. 1 (2021–2024) och 31 dec 2022, s. 1 (2019–2020), hämtad 2026-11-10",
+      "avkastning": {"2019": 37.82, "2020": 11.63, "2021": 39.31, "2022": -13.66, "2023": 7.39, "2024": 12.37},
+      "kalla": "CB Asset Management, månadsrapporter för CB Save Earth Fund december 2018–2024, s. 1: andelsvärdet (NAV) för RC-SEK vid årets slut (9,36 / 12,90 / 14,40 / 20,06 / 17,32 / 18,60 / 20,90 kr). Årsavkastningen är uträknad ur andelsvärdena. Hämtad 2026-11-10",
       "kallaFil": "kallor/cb-save-earth-fund.pdf",
       "kallaUrl": "https://cbfonder.se/en/document/",
       "forklaring": "Investerar i bolag som löser miljöproblem, till exempel inom vatten, energi och återvinning. Fonden steg kraftigt 2019 och 2021 men föll 2022 och har sedan dess gått svagare än indexfonderna.",
-      "anmarkning": "Siffrorna kommer från förvaltarens månadsrapporter (tabellen för andelsklass RC i SEK). De kan avvika upp till ca 0,5 procentenheter från andelsklassen RC-SEK:s egen utveckling.",
+      "anmarkning": "Avkastningen är uträknad ur RC-SEK-klassens andelsvärden i förvaltarens decemberrapporter. Andelsvärdena har två decimaler, så siffrorna kan avvika ±0,1 procentenhet.",
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 17.32, "2023": 18.6, "2024": 20.91},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 7.4, "2024": 12.4},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer inom 0,2 p.e. med Morningstars serie (via Handelsbankens fondlista) och Futur Pension. Förvaltarens egen tabell ”SEF RC” (EUR-klassen omräknad till SEK) skiljer upp till 0,3 p.e.",
+      "idag": {
+        "ar2025": -12.54,
+        "ar2025Kalla": "CB Save Earth Fund månadsrapport december 2025, s. 1 (andelsvärde RC-SEK 18,28 kr mot 20,90 kr året innan)",
+        "hittills2026": -13.23,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     }
   ],
   "arsforklaringar": {
@@ -2015,7 +2144,7 @@ function renderZoom() {
   else if (k.typ === 'grupp') serier = GRUPPER.map(g => ({ namn: g.namn, stil: STIL[g.id], s: gruppDagSerie(g, ar), officiell: null }));
   const medData = serier.filter(x => x.s);
   if (!medData.length) {
-    el.innerHTML = topp + graftomHtml(`Dagskurser saknas för ${ar}. Vi har bara dagskurser från Yahoo Finance, som har kurser först från mars 2022.`);
+    el.innerHTML = topp + graftomHtml(`Dagskurser saknas för ${ar}. För Avanza Global och CB Save Earth har vi dagskurser först från mars 2022, för DNB från december 2022 och för Access Edge från september 2020.`);
     return;
   }
   // Händelser under året: de med månad får en markör i grafen, helårshändelser visas bara i listan.
@@ -2044,7 +2173,7 @@ function renderZoom() {
       <caption>Utvecklingen under ${ar} enligt dagskurserna, i procent sedan årets start.</caption>
       <thead><tr><th scope="col">${k.typ === 'grupp' ? 'Grupp' : 'Fond'}</th><th scope="col">Utveckling</th><th scope="col">Lägst</th><th scope="col">Högst</th><th scope="col">Största fall från en topp</th></tr></thead>
       <tbody>${rader}</tbody></table></div>
-    <p class="fotnot">Dagskurser från ${esc(kallor || 'Yahoo Finance')}.${saknas.length ? ` Dagskurser saknas för ${esc(saknas.join(', '))} ${ar}.` : ''} Små skillnader mot årsavkastningen i dokumenten beror på att kurserna kan vara från lite olika dagar och på avrundning.</p>`;
+    <p class="fotnot">Dagskurser från ${esc(kallor || 'Yahoo Finance')}.${saknas.length ? ` Dagskurser saknas för ${esc(saknas.join(', '))} ${ar}.` : ''} Skillnader mot årsavkastningen i dokumenten (upp till cirka 1,5 procentenheter) beror på att fondbolagen räknar på bokslutskursen 31 december, medan dagskurserna slutar på årets sista handelsdag.</p>`;
   ritaZoom(document.getElementById('graf-zoom'), medData.map(x => ({
     etikett: x.namn, farg: farg(x.stil.farg), streck: x.stil.streck, punkter: x.s.punkter, valuta: x.s.valuta,
   })), ar, markorer);
@@ -2478,6 +2607,138 @@ function gruppTabellHtml(serier, jamforelser, skillnader, lista) {
     <p class="fotnot">Gäller en siffra färre år än hela perioden står åren inom parentes. Skillnaden i CAGR räknas bara på år där både ESG-nivån och indexgruppen har siffror.</p>`;
 }
 
+// ---------- Idag: vad har pengarna blivit? ----------
+// 2019–2024: våra kontrollerade siffror. 2025: fondbolagens årsberättelser ("idag.ar2025").
+// 2026 hittills: dagskurser från Yahoo Finance ("idag.hittills2026"), hämtade med scripts/hamta_idag.py.
+const IDAG_AR = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+function idagAvk(f, ar) {
+  if (ar <= 2024) return avk(f, ar);
+  const v = f.idag ? (ar === 2025 ? f.idag.ar2025 : f.idag.hittills2026) : null;
+  return arTal(v) ? v : null;
+}
+// Faktor som pengarna har vuxit med från startåret till idag, och vilka år som saknas.
+function idagKedja(avkFor, startAr) {
+  let faktor = 1;
+  const saknas = [];
+  for (const ar of IDAG_AR.filter(a => a >= startAr)) {
+    const r = avkFor(ar);
+    if (r === null) saknas.push(ar); else faktor *= 1 + r / 100;
+  }
+  return { faktor, saknas };
+}
+function idagDatum() { return fonder().map(f => f.idag && f.idag.till).filter(Boolean).sort().pop() || null; }
+// Gruppens snitt varje år (lika viktat, bara fonder med siffror det året), som i läge 3.
+function idagGruppAvk(grupp, ar) {
+  const v = fonder().filter(grupp.ingar).map(f => idagAvk(f, ar)).filter(x => x !== null);
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+}
+
+function renderIdag() {
+  const start = document.getElementById('idag-start');
+  if (!start.options.length) start.innerHTML = IDAG_AR.slice(0, -1).map(a => `<option value="${a}">${a}</option>`).join('');
+  const datum = idagDatum();
+  document.getElementById('idag-info').textContent = datum
+    ? `Kurser till och med ${datumText(datum)}. 2019–2024 är våra kontrollerade siffror, 2025 kommer från fondbolagens årsberättelser och 2026 från dagskurser hos Yahoo Finance.`
+    : 'Det finns inga siffror för 2025–2026 än. Kör python scripts/hamta_idag.py.';
+  renderIdagResultat();
+}
+function renderIdagResultat() {
+  forstorDiagram('graf-idag');
+  const belopp = Math.max(1, Number(document.getElementById('idag-belopp').value) || 100);
+  const startAr = Number(document.getElementById('idag-start').value) || 2019;
+  const ut = document.getElementById('idag-resultat');
+  const ar = 'idag';
+  const pengar = x => tal(x, 0) + ' kr';
+  const antalAr = (() => { const d = idagDatum(); if (!d) return null; const [y, m, dd] = d.split('-').map(Number); return (Date.UTC(y, m - 1, dd) - Date.UTC(startAr, 0, 1)) / 864e5 / 365.25; })();
+  const perAr = faktor => antalAr ? (Math.pow(faktor, 1 / antalAr) - 1) * 100 : null;
+
+  // Grupperna
+  const grupper = GRUPPER.map(g => ({ g, ...idagKedja(ar => idagGruppAvk(g, ar), startAr) }));
+  const kort = grupper.map(({ g, faktor, saknas }) => `<div class="stat ${g.id === 'index' ? 'index' : 'esg'}">
+      <p class="stat-namn">${esc(g.namn)}</p>
+      ${saknas.length ? `<p class="saknas">Saknar siffror för ${esc(saknas.join(', '))}</p>`
+        : `<p class="stat-varde">${pengar(belopp * faktor)}</p>
+           <p class="stat-detalj"><span class="${klassFor(faktor * 100 - 100)}">${procent(faktor * 100 - 100)}</span> totalt · ${procent(perAr(faktor))} per år</p>`}
+    </div>`).join('');
+
+  // Fonderna, sorterade efter värdet idag
+  const rader = fonder().map(f => ({ f, ...idagKedja(ar => idagAvk(f, ar), startAr) }));
+  const med = rader.filter(r => !r.saknas.length).sort((a, b) => b.faktor - a.faktor);
+  const utan = rader.filter(r => r.saknas.length);
+  const tabell = med.map(({ f, faktor }) => `<tr>
+      <th scope="row"><span class="nrbricka ${f.typ === 'index' ? '' : 'esg'}" aria-hidden="true">${f.nr}</span> ${esc(f.namn)}${utlandsk(f) ? ` <span class="saknas">(${esc(avkValuta(f))})</span>` : ''}</th>
+      <td>${f.typ === 'index' ? 'Index' : 'ESG nivå ' + esc(f.niva)}</td>
+      <td><strong>${pengar(belopp * faktor)}</strong></td>
+      <td class="${klassFor(faktor * 100 - 100)}">${procent(faktor * 100 - 100)}</td>
+      <td>${procent(perAr(faktor))}</td>
+      <td class="${klassFor(idagAvk(f, 2026))}">${procent(idagAvk(f, 2026))}</td></tr>`).join('');
+
+  ut.innerHTML = `
+    <section class="panel" aria-labelledby="rubrik-idag-grupper">
+      <div class="panel-rubrik"><h3 id="rubrik-idag-grupper">${pengar(belopp)} insatta 1 januari ${startAr} är värda ${ar}</h3>
+        <p class="panel-under">Gruppernas snitt, räknat som i läge 3. ”Per år” är den genomsnittliga årliga avkastningen.</p></div>
+      <div class="statrad">${kort}</div>
+    </section>
+    <section class="panel" aria-labelledby="rubrik-idag-fonder">
+      <div class="panel-rubrik"><h3 id="rubrik-idag-fonder">Varje fond</h3><p class="panel-under">Sorterade efter värdet ${ar}. Blått = indexfond, grönt = ESG-fond.</p></div>
+      ${med.length && harChart() ? `<div class="graf" style="height: ${med.length * 30 + 40}px"><canvas id="graf-idag" role="img" aria-label="Liggande stapeldiagram: vad ${pengar(belopp)} har blivit i varje fond. Samma siffror finns i tabellen."></canvas></div>` : ''}
+      <div class="tabellram"><table>
+        <caption>Värdet ${ar} av ${pengar(belopp)} insatta 1 januari ${startAr}.</caption>
+        <thead><tr><th scope="col">Fond</th><th scope="col">Typ</th><th scope="col">Värde ${ar}</th><th scope="col">Totalt</th><th scope="col">Per år</th><th scope="col">Hittills 2026</th></tr></thead>
+        <tbody>${tabell}</tbody></table></div>
+      ${utan.length ? `<p class="fotnot">Ej med (saknar siffror för några år): ${utan.map(r => `${esc(r.f.namn)} (${esc(r.saknas.join(', '))})`).join('; ')}.</p>` : ''}
+      <p class="fotnot">Siffrorna för 2025 och 2026 är inte kontrollerade av oss på samma sätt som 2019–2024. 2026 räknas från årets första dag till senaste kursen.</p>
+    </section>`;
+
+  if (med.length && harChart()) ritaIdag(document.getElementById('graf-idag'), med, belopp);
+}
+// Liggande staplar med värdet idag för varje fond.
+function ritaIdag(canvas, med, belopp) {
+  const f = temaFarger();
+  const typsnitt = getComputedStyle(document.body).fontFamily;
+  const varden = med.map(r => belopp * r.faktor);
+  const chart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: med.map(r => `${r.f.nr} · ${r.f.namn}`),
+      datasets: [{ data: varden, backgroundColor: med.map(r => farg(stilFor(r.f).farg)), borderRadius: 4, maxBarThickness: 20, categoryPercentage: 0.8 }],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      animation: rorelseAv() ? false : { duration: 300 },
+      layout: { padding: { right: 70 } },
+      scales: {
+        x: { beginAtZero: true, grid: { color: f.grid }, border: { display: false }, ticks: { color: f.text3, maxTicksLimit: 6, callback: v => tal(v, 0) + ' kr' } },
+        y: {
+          grid: { display: false }, border: { color: f.axel },
+          // Långa fondnamn kortas, mer på smala skärmar, så att de inte klipps.
+          ticks: { color: f.text2, autoSkip: false, callback(v) { const n = this.getLabelForValue(v), max = this.chart.width < 600 ? 16 : 32; return n.length > max ? n.slice(0, max - 1) + '…' : n; } },
+        },
+      },
+      plugins: { legend: { display: false }, tooltip: { ...tooltipStil(f), displayColors: false, callbacks: { title: items => items[0].label, label: c => `${tal(c.raw, 0)} kr` } } },
+    },
+    plugins: [{
+      id: 'idagEtiketter',
+      afterDatasetsDraw(ch) {
+        const { ctx } = ch;
+        ctx.save(); ctx.font = `600 12px ${typsnitt}`; ctx.fillStyle = f.text; ctx.textBaseline = 'middle';
+        ch.getDatasetMeta(0).data.forEach((bar, i) => ctx.fillText(tal(varden[i], 0) + ' kr', bar.x + 6, bar.y));
+        ctx.restore();
+      },
+    }, {
+      // Lodrät linje vid det insatta beloppet
+      id: 'insatt',
+      beforeDatasetsDraw(ch) {
+        const { ctx, chartArea: yta, scales: { x } } = ch;
+        const px = Math.round(x.getPixelForValue(belopp)) + 0.5;
+        ctx.save(); ctx.strokeStyle = f.axel; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, yta.top); ctx.lineTo(px, yta.bottom); ctx.stroke(); ctx.restore();
+      },
+    }],
+  });
+  diagram[canvas.id] = chart;
+}
+
 // ---------- Källor ----------
 // Största skillnaden mellan våra siffror och Yahoo Finance (alla år där båda finns).
 function yahooMaxSkillnad(f) {
@@ -2505,7 +2766,8 @@ function renderKallor() {
     <tbody>${rader}</tbody></table>`;
   const hamtad = fonder().map(f => f.yahooHamtad).filter(Boolean).sort().pop();
   document.getElementById('ovriga-kallor').innerHTML = `
-    <li><strong>Yahoo Finance</strong> (<a href="https://finance.yahoo.com" target="_blank" rel="noopener">finance.yahoo.com</a>): dagskurser för 13 fonder från mars 2022, som kontroll av 2023–2024 och för inzoomningen${hamtad ? `, hämtade ${esc(datumText(hamtad))}` : ''}. Yahoo är en inofficiell källa och används aldrig i graferna för årsavkastning.</li>
+    <li><strong>Dagskurser för inzoomningen 2019–2024</strong> kommer från fondbolagens egna webbplatser: fondlistorna hos Handelsbanken, Swedbank Robur, Storebrand, SPP och Länsförsäkringar samt DNB, Nordea och BNP Paribas. För Proethos är kurserna uträknade ur den dagliga avkastningen hos Länsförsäkringar.</li>
+    <li><strong>Yahoo Finance</strong> (<a href="https://finance.yahoo.com" target="_blank" rel="noopener">finance.yahoo.com</a>): dagskurser för Avanza Global och CB Save Earth från mars 2022, kontroll av 2023–2024 och ”hittills i år” på fliken Idag${hamtad ? `, hämtade ${esc(datumText(hamtad))}` : ''}. Yahoo är en inofficiell källa och används aldrig i graferna för årsavkastning.</li>
     <li><strong>Händelserna</strong> i graferna är allmänt kända händelser: coronakraschen (mars 2020), Rysslands invasion av Ukraina (24 februari 2022), räntehöjningarna 2022, lanseringen av ChatGPT (30 november 2022) och presidentvalet i USA (5 november 2024).</li>
     <li><strong>Hjälp av AI:</strong> dokumenten letades upp och siffrorna lästes ut med hjälp av AI (Claude). Varje siffra kontrollerades sedan mot fondens andelsvärden och mot en andra källa.</li>
     <li><strong>Verktyg:</strong> graferna är gjorda med Chart.js, och typsnitten kommer från Google Fonts.</li>`;
@@ -2838,6 +3100,7 @@ function lasRoute(hash) {
   if (h === 'grupper') return { vy: 'grupper' };
   if (h === 'data') return { vy: 'data' };
   if (h === 'kallor') return { vy: 'kallor' };
+  if (h === 'idag') return { vy: 'idag' };
   return { vy: 'start' };
 }
 function gaTill(hash) {
@@ -2870,7 +3133,7 @@ function visa(hash, { forsta = false, tyst = false } = {}) {
   tillstand.vadHandeKontext = null;
   tillstand.zoomKontext = null;
   tillstand.aiPrompt = null;
-  for (const vy of ['start', 'fond', 'jamfor', 'grupper', 'kallor', 'data']) document.getElementById('vy-' + vy).hidden = vy !== r.vy;
+  for (const vy of ['start', 'fond', 'jamfor', 'grupper', 'idag', 'kallor', 'data']) document.getElementById('vy-' + vy).hidden = vy !== r.vy;
   document.querySelectorAll('[data-flik]').forEach(a => {
     if (a.dataset.flik === r.vy) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
@@ -2885,6 +3148,7 @@ function visa(hash, { forsta = false, tyst = false } = {}) {
   } else if (r.vy === 'jamfor') renderJamfor(r);
   else if (r.vy === 'grupper') { renderGruppUrval(); renderGrupper(); }
   else if (r.vy === 'kallor') renderKallor();
+  else if (r.vy === 'idag') renderIdag();
   else if (r.vy === 'data') renderData();
 
   uppdateraPeriodtext();
@@ -2979,6 +3243,11 @@ function kopplaHandelser() {
   document.getElementById('val-index').addEventListener('change', bytJamforelse);
   document.getElementById('val-esg').addEventListener('change', bytJamforelse);
   document.getElementById('jamforval').addEventListener('submit', e => e.preventDefault());
+
+  // Idag-fliken: räkna om när belopp eller startår ändras.
+  document.getElementById('idagval').addEventListener('submit', e => e.preventDefault());
+  document.getElementById('idag-belopp').addEventListener('input', renderIdagResultat);
+  document.getElementById('idag-start').addEventListener('change', renderIdagResultat);
 
   document.getElementById('grupp-urval').addEventListener('change', e => {
     const nr = +e.target.dataset.urval;

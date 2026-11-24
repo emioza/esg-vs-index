@@ -27,7 +27,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 146.76, "2023": 175.99, "2024": 229.68},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 19.9, "2024": 30.5},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med fondbolagets siffror. Morningstar och Avanza skiljer upp till 0,9 p.e. eftersom de räknar på sista handelsdagen i stället för bokslutskursen 31/12 (ingen skillnad 2022–2023, då 31/12 föll på en helg).",
+      "idag": {
+        "ar2025": -0.99,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Avanza Fonder AB)",
+        "hittills2026": 11.82,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 2,
@@ -55,7 +63,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 322.46, "2023": 393.99, "2024": 522.45},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 22.2, "2024": 32.6},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Avanzas kurser skiljer upp till 1,8 p.e. (2019) med samma årsskiftesmönster som övriga fonder: sista handelsdagen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 0.2,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Länsförsäkringar Fondförvaltning AB)",
+        "hittills2026": 9.89,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 3,
@@ -83,7 +99,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 219.1, "2023": 264.26, "2024": 343.79},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 20.6, "2024": 30.1},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer exakt med Swedbank Roburs årsberättelse och månadsrapport. Morningstar och Avanza skiljer upp till 1,8 p.e. (2019) eftersom de räknar på sista handelsdagen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 1.3,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Swedbank Robur Access Global)",
+        "hittills2026": 11.83,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 4,
@@ -111,7 +135,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 98.55, "2023": 116.92, "2024": 153.94},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 18.6, "2024": 31.7},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "2023 stämmer exakt med Avanzas kurser. 2024 skiljer 0,3 p.e. eftersom Avanza saknar kursen 31/12.",
+      "idag": {
+        "ar2025": 0.41,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (DNB Global Index)",
+        "hittills2026": 12.44,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 5,
@@ -139,7 +171,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 192.29, "2023": 226.46, "2024": 286.36},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 17.8, "2024": 26.5},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med Storebrands årsberättelse 2019 (kurs 116,20 → 154,94 = +33,3 %). Morningstar och Avanza skiljer upp till 0,9 p.e. eftersom de räknar på sista handelsdagen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 2.69,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Storebrand Global All Countries)",
+        "hittills2026": 12.41,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 6,
@@ -168,7 +208,14 @@
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 18.5, "2024": 27},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Handelsbankens halvårsredogörelse 2023. Morningstar och Avanza skiljer upp till 1,4 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Handelsbankens halvårsredogörelse 2023. Morningstar och Avanza skiljer upp till 1,4 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 2.1,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Handelsbanken Global Index Criteria)",
+        "hittills2026": 15.22,
+        "fran": "2025-12-30",
+        "till": "2026-11-23"
+      }
     },
     {
       "nr": 7,
@@ -197,7 +244,14 @@
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 19.1, "2024": 28.2},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Swedbank Roburs årsberättelse. Morningstar och Avanza skiljer upp till 0,7 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Swedbank Roburs årsberättelse. Morningstar och Avanza skiljer upp till 0,7 p.e. eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 0.3,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Swedbank Robur Access Edge Global)",
+        "hittills2026": 11.26,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 8,
@@ -226,7 +280,14 @@
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 18, "2024": 26},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Storebrands årsberättelse. Avanzas kurser skiljer upp till 1,0 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Storebrands årsberättelse. Avanzas kurser skiljer upp till 1,0 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": -0.49,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Storebrand Global Plus)",
+        "hittills2026": 11.65,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 9,
@@ -255,7 +316,14 @@
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 15, "2024": 12.2},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Storebrands årsberättelse. Morningstar och Avanza skiljer upp till 1,5 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12."
+      "kontroll": "Stämmer med Storebrands årsberättelse. Morningstar och Avanza skiljer upp till 1,5 p.e. (2019) eftersom de räknar på sista dagskursen i stället för bokslutskursen 31/12.",
+      "idag": {
+        "ar2025": 2.21,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Storebrand Global Solutions)",
+        "hittills2026": 15.31,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 10,
@@ -284,7 +352,14 @@
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": -6.8, "2024": -20.8},
       "yahooHamtad": "2026-11-10",
-      "kontroll": "Stämmer med Morningstar och Avanza (högst 0,1 p.e. skillnad)."
+      "kontroll": "Stämmer med Morningstar och Avanza (högst 0,1 p.e. skillnad).",
+      "idag": {
+        "ar2025": 16.13,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Proethos Fond)",
+        "hittills2026": -10.21,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     },
     {
       "nr": 11,
@@ -312,7 +387,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 313.24, "2023": 332.48, "2024": 384.18},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 6.1, "2024": 15.6},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med Handelsbankens fondlista (Morningstar-data): +40,84 / +14,97 / +36,55 / −8,27 / +6,14 / +16,51.",
+      "idag": {
+        "ar2025": -4.6,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Nordea 1 – Global Climate and Environment Fund BP-SEK)",
+        "hittills2026": 18.02,
+        "fran": "2025-12-30",
+        "till": "2026-11-23"
+      }
     },
     {
       "nr": 12,
@@ -340,7 +423,15 @@
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 387.19, "2023": 332.64, "2024": 287.63},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": -14.1, "2024": -13.5},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer med Handelsbankens fondlista (högst 0,05 p.e. skillnad).",
+      "idag": {
+        "ar2025": 20.3,
+        "ar2025Kalla": "Samma dokument som 2019–2024 (Handelsbanken Hållbar Energi)",
+        "hittills2026": -8.36,
+        "fran": "2025-12-30",
+        "till": "2026-11-23"
+      }
     },
     {
       "nr": 13,
@@ -364,7 +455,9 @@
       "kallaFil": "kallor/bnp-clean-energy-solutions.pdf",
       "kallaUrl": "https://docfinder.bnpparibas-am.com/api/files/e612e98c-c94c-4e97-977b-fad54f82588c/512",
       "forklaring": "Investerar i bolag som bidrar till energiomställningen. Fonden steg hela 164,6 % 2020 men föll kraftigt varje år 2021–2024. Siffrorna är i euro, och 2019 gäller fondens gamla placeringsinriktning.",
-      "anmarkning": "Hette tidigare BNP Paribas Energy Transition, heter numera BNP Clean Energy Solutions. Bytte placeringsinriktning 2019, så siffran för 2019 gäller den gamla inriktningen. Siffrorna är i EUR."
+      "anmarkning": "Hette tidigare BNP Paribas Energy Transition, heter numera BNP Clean Energy Solutions. Bytte placeringsinriktning 2019, så siffran för 2019 gäller den gamla inriktningen. Siffrorna är i EUR.",
+      "kontroll": "Stämmer exakt med quefondos.com (andelsklassen Classic Cap i EUR).",
+      "idag": {"ar2025": null, "ar2025Kalla": "Saknas – vi har inget dokument med helåret 2025 för BNP-fonden"}
     },
     {
       "nr": 14,
@@ -383,16 +476,24 @@
       "avkastningValuta": "SEK",
       "jamforelseindex": "MSCI World Net (används bara i marknadsföring)",
       "sok": ["cb save earth", "save earth", "save earth fund", "cb fond"],
-      "avkastning": {"2019": 37.34, "2020": 11.63, "2021": 39.46, "2022": -13.39, "2023": 7.1, "2024": 12.43},
-      "kalla": "CB Asset Management, CB Save Earth Fund månadsrapport 31 dec 2024, s. 1 (2021–2024) och 31 dec 2022, s. 1 (2019–2020), hämtad 2026-11-10",
+      "avkastning": {"2019": 37.82, "2020": 11.63, "2021": 39.31, "2022": -13.66, "2023": 7.39, "2024": 12.37},
+      "kalla": "CB Asset Management, månadsrapporter för CB Save Earth Fund december 2018–2024, s. 1: andelsvärdet (NAV) för RC-SEK vid årets slut (9,36 / 12,90 / 14,40 / 20,06 / 17,32 / 18,60 / 20,90 kr). Årsavkastningen är uträknad ur andelsvärdena. Hämtad 2026-11-10",
       "kallaFil": "kallor/cb-save-earth-fund.pdf",
       "kallaUrl": "https://cbfonder.se/en/document/",
       "forklaring": "Investerar i bolag som löser miljöproblem, till exempel inom vatten, energi och återvinning. Fonden steg kraftigt 2019 och 2021 men föll 2022 och har sedan dess gått svagare än indexfonderna.",
-      "anmarkning": "Siffrorna kommer från förvaltarens månadsrapporter (tabellen för andelsklass RC i SEK). De kan avvika upp till ca 0,5 procentenheter från andelsklassen RC-SEK:s egen utveckling.",
+      "anmarkning": "Avkastningen är uträknad ur RC-SEK-klassens andelsvärden i förvaltarens decemberrapporter. Andelsvärdena har två decimaler, så siffrorna kan avvika ±0,1 procentenhet.",
       "kursArsslut": {"2018": null, "2019": null, "2020": null, "2021": null, "2022": 17.32, "2023": 18.6, "2024": 20.91},
       "kursValuta": "SEK",
       "avkastningYahoo": {"2019": null, "2020": null, "2021": null, "2022": null, "2023": 7.4, "2024": 12.4},
-      "yahooHamtad": "2026-11-10"
+      "yahooHamtad": "2026-11-10",
+      "kontroll": "Stämmer inom 0,2 p.e. med Morningstars serie (via Handelsbankens fondlista) och Futur Pension. Förvaltarens egen tabell ”SEF RC” (EUR-klassen omräknad till SEK) skiljer upp till 0,3 p.e.",
+      "idag": {
+        "ar2025": -12.54,
+        "ar2025Kalla": "CB Save Earth Fund månadsrapport december 2025, s. 1 (andelsvärde RC-SEK 18,28 kr mot 20,90 kr året innan)",
+        "hittills2026": -13.23,
+        "fran": "2025-12-30",
+        "till": "2026-11-20"
+      }
     }
   ],
   "arsforklaringar": {
