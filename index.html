@@ -2279,7 +2279,8 @@ function renderStart() {
       detalj = `Siffror saknas. ${antalMedSiffror} av ${s.medlemmar.length} fonder i gruppen har siffror.`;
     } else {
       varde = `<span class="${klassFor(j.cagrSkillnad)}">${pil(j.cagrSkillnad)}${pe(j.cagrSkillnad)}</span> per år`;
-      detalj = `Mot indexfonderna, ${arspann(j.a.forstaAr, j.a.sistaAr)}. 100 kr blev ${kr(j.a.slutvarde)} mot ${kr(j.b.slutvarde)}. ${antalMedSiffror} av ${s.medlemmar.length} fonder har siffror.`;
+      // Visa även själva ökningen per år, så att det syns att skillnaden inte är en förlust.
+      detalj = `${arspann(j.a.forstaAr, j.a.sistaAr)}: gav i snitt ${procent(j.a.cagr)} per år, indexfonderna ${procent(j.b.cagr)} per år. 100 kr blev ${kr(j.a.slutvarde)} mot ${kr(j.b.slutvarde)}. ${antalMedSiffror} av ${s.medlemmar.length} fonder har siffror.`;
     }
     return `<div class="resultatrad"><div><strong>${esc(g.namn)}</strong></div><div class="varde">${varde}</div><p class="detalj">${detalj}</p></div>`;
   });
@@ -2622,7 +2623,7 @@ function renderGrupper() {
     const ord = x > 0 ? 'mer' : x < 0 ? 'mindre' : 'lika mycket';
     return `<div class="resultatrad"><div><strong>${esc(s.grupp.namn)}</strong></div>
       <div class="varde"><span class="${klassFor(x)}">${pil(x)}${pe(x)}</span> per år</div>
-      <p class="detalj">Gav i snitt ${x === 0 ? 'lika mycket' : tal(Math.abs(x), 1) + ' procentenheter ' + ord} per år än indexfonderna under ${arspann(j.a.forstaAr, j.a.sistaAr)}. 100 kr blev ${kr(j.a.slutvarde)} mot ${kr(j.b.slutvarde)}.</p></div>`;
+      <p class="detalj">Gav i snitt ${x === 0 ? 'lika mycket' : tal(Math.abs(x), 1) + ' procentenheter ' + ord} per år än indexfonderna under ${arspann(j.a.forstaAr, j.a.sistaAr)} (${procent(j.a.cagr)} mot ${procent(j.b.cagr)} per år). 100 kr blev ${kr(j.a.slutvarde)} mot ${kr(j.b.slutvarde)}.</p></div>`;
   }).join('');
 
   const serieInfo = serier.map(s => {
